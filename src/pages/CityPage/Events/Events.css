@@ -1,0 +1,33 @@
+.bms-events-grid {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.5rem 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.bms-events-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+}
+
+.bms-events-meta span {
+  display: inline-block;
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.bms-events-card h2 {
+  margin: 0 0 0.5rem;
+}
+
+.bms-events-card p {
+  margin: 0;
+  color: #475569;
+}

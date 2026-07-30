@@ -1,0 +1,31 @@
+.bms-screen-list {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.5rem 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.bms-screen-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: #0f172a;
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease;
+  display: block;
+}
+
+.bms-screen-card:hover {
+  transform: translateY(-3px);
+}
+
+.bms-screen-card h2 {
+  margin: 0 0 0.35rem;
+}
+
+.bms-screen-card p {
+  margin: 0;
+  color: #475569;
+}

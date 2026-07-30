@@ -1,0 +1,127 @@
+.bms-footer {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.bms-footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  background: #111827;
+}
+
+.bms-footer-cta-label {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-bottom: 0.75rem;
+}
+
+.bms-footer-cta-title {
+  font-size: 1.75rem;
+  margin: 0;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.bms-footer-cta-copy {
+  margin: 0.75rem 0 0;
+  color: #cbd5e1;
+  max-width: 38rem;
+}
+
+.bms-footer-cta-button {
+  background: #f43f5e;
+  color: white;
+  border: none;
+  padding: 0.95rem 1.6rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bms-footer-info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+}
+
+.bms-footer-info-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 1rem;
+  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bms-footer-info-icon {
+  font-size: 1.8rem;
+}
+
+.bms-footer-info-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.bms-footer-links {
+  padding: 2rem 1.5rem;
+  border-top: 1px solid #1f2937;
+}
+
+.bms-footer-link-group {
+  margin-bottom: 1.75rem;
+}
+
+.bms-footer-link-heading {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.bms-footer-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.bms-footer-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #1f2937;
+  color: #f8fafc;
+  padding: 0.65rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.bms-footer-bottom {
+  border-top: 1px solid #1f2937;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .bms-footer-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bms-footer-cta-button {
+    width: 100%;
+    text-align: center;
+  }
+}

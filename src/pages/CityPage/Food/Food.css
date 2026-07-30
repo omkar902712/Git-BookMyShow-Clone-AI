@@ -1,0 +1,31 @@
+.bms-food-grid {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.5rem 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.bms-food-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+}
+
+.bms-food-card h2 {
+  margin: 0 0 0.5rem;
+}
+
+.bms-food-card p {
+  margin: 0;
+  color: #475569;
+}
+
+.bms-food-card span {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
