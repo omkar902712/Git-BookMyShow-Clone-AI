@@ -4,7 +4,7 @@ import './Navbar.css'; // Importing external component CSS
 import { Link } from 'react-router-dom';
 
 function Navbar() {
-  const { data, selectedCity, setSelectedCity } = useContext(BmsContext);
+  const { data, selectedCity, setSelectedCity, searchTerm = '', setSearchTerm = () => {} } = useContext(BmsContext);
   const [cityPanelOpen, setCityPanelOpen] = useState(false);
   const [citySearch, setCitySearch] = useState('');
   const cityButtonRef = useRef(null);
@@ -47,7 +47,9 @@ function Navbar() {
         <div className="flex items-center gap-6 flex-1">
           <div className="flex items-center cursor-pointer select-none">
             <span className="text-2xl bms-brand-text text-white">
-              <Link to="/">Book My Show</Link>
+              <Link to="/">
+                <h3>Book My Show - Clone </h3>
+              </Link>
             </span>
           </div>
 
@@ -70,6 +72,8 @@ function Navbar() {
               type="text"
               placeholder="Search for Movies, Events, Plays, Sports and Activities"
               className="bms-search-input"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
         </div>

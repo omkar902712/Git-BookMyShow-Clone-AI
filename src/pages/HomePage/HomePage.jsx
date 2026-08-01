@@ -1,206 +1,186 @@
 import React, { useContext, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { BmsContext } from '../../context/BmsContext';
+import MovieList from '../MovieList/MovieList';
+import FilterBar from '../../components/FilterBar/FilterBar';
 import './HomePage.css';
 
 function HomePage() {
-  const { data, selectedCity } = useContext(BmsContext);
-  const navigate = useNavigate();
-  const [selectedLanguages, setSelectedLanguages] = useState([]);
-  const [selectedGenres, setSelectedGenres] = useState([]);
-  const [selectedFormats, setSelectedFormats] = useState([]);
+  const context = useContext(BmsContext) || {};
+  const { data = {}, selectedCity = null, searchTerm = '', setSearchTerm = () => { } } = context;
 
-  const cityMovies = useMemo(() => {
-    const cityMovieIds = new Set(
-      data?.shows
-        ?.filter((show) => {
-          const theatre = data?.theatres?.find((t) => t.id === show.theatreId);
-          return theatre?.cityId === selectedCity?.id;
-        })
-        .map((show) => show.movieId) || []
-    );
-    return data?.movies?.filter((movie) => cityMovieIds.has(movie.id)) || [];
-  }, [data, selectedCity?.id]);
+  // Filter States
+  const today = new Date().toISOString().split('T')[0];
+  const [selectedDate, setSelectedDate] = useState(today);
+  const [selectedFormat, setSelectedFormat] = useState('All');
+  const [selectedTime, setSelectedTime] = useState('ALL');
+  const [selectedPrice, setSelectedPrice] = useState('ALL');
 
-  const allLanguages = useMemo(
-    () => Array.from(new Set(data?.movies?.flatMap((movie) => movie.languages || []) || [])).sort(),
-    [data]
-  );
+  // Safe Context Collections
+  const movies = data?.movies || [];
+  const shows = data?.shows || [];
+  const theatres = data?.theatres || [];
+  const cities = data?.cities || [];
 
-  const allGenres = useMemo(
-    () => Array.from(new Set(data?.movies?.flatMap((movie) => movie.genres || []) || [])).sort(),
-    [data]
-  );
-
-  const allFormats = useMemo(
-    () => Array.from(new Set(data?.shows?.map((show) => show.format).filter(Boolean) || [])).sort(),
-    [data]
-  );
-
+  // Filter Logic: Search, City Context, Format, Time, and Price
   const filteredMovies = useMemo(() => {
-    return cityMovies.filter((movie) => {
-      if (selectedLanguages.length > 0 && !movie.languages?.some((lang) => selectedLanguages.includes(lang))) {
-        return false;
+    const query = (searchTerm || '').toLowerCase().trim();
+
+    return movies.filter((movie) => {
+      // 1. SEARCH MATCHING (Movie Title, Genre, or City Name match)
+      const movieTitle = (movie?.title || movie?.name || '').toLowerCase();
+      const movieGenre = (movie?.genre || '').toLowerCase();
+      const currentCityName = (selectedCity?.name || '').toLowerCase();
+
+      // Check if movie shows in a theatre matching the typed search query city
+      const matchesCityInSearch = shows.some((show) => {
+        if (String(show.movieId) !== String(movie.id)) return false;
+        const theatre = theatres.find((t) => String(t.id) === String(show.theatreId));
+        const city = cities.find((c) => String(c.id) === String(theatre?.cityId));
+        return city?.name?.toLowerCase().includes(query);
+      });
+
+      const matchesSearch =
+        !query ||
+        movieTitle.includes(query) ||
+        movieGenre.includes(query) ||
+        currentCityName.includes(query) ||
+        matchesCityInSearch;
+
+      if (!matchesSearch) return false;
+
+      // 2. CITY CONTEXT FILTER
+      if (!query || !matchesCityInSearch) {
+        if (selectedCity?.id) {
+          const isMovieInSelectedCity = shows.some((show) => {
+            if (String(show.movieId) !== String(movie.id)) return false;
+            const theatre = theatres.find((t) => String(t.id) === String(show.theatreId));
+            return String(theatre?.cityId) === String(selectedCity.id);
+          });
+          if (!isMovieInSelectedCity) return false;
+        }
       }
-      if (selectedGenres.length > 0 && !movie.genres?.some((genre) => selectedGenres.includes(genre))) {
-        return false;
+
+      // Shows related strictly to this movie
+      const movieShows = shows.filter((show) => String(show.movieId) === String(movie.id));
+
+      // 3. FORMAT FILTER
+      if (selectedFormat !== 'All') {
+        const matchesFormat = movieShows.some((show) => show.format === selectedFormat);
+        if (!matchesFormat) return false;
       }
-      if (
-        selectedFormats.length > 0 &&
-        !data?.shows?.some((show) => show.movieId === movie.id && selectedFormats.includes(show.format))
-      ) {
-        return false;
+
+      // 4. SHOWTIME FILTER
+      if (selectedTime !== 'ALL') {
+        const matchesTime = movieShows.some((show) => {
+          if (!show.time) return true;
+          const hour = parseInt(show.time.split(':')[0], 10);
+          if (isNaN(hour)) return true;
+          if (selectedTime === 'MORNING') return hour >= 0 && hour < 12;
+          if (selectedTime === 'AFTERNOON') return hour >= 12 && hour < 16;
+          if (selectedTime === 'EVENING') return hour >= 16 && hour < 20;
+          if (selectedTime === 'NIGHT') return hour >= 20 && hour <= 23;
+          return true;
+        });
+        if (!matchesTime) return false;
       }
+
+      // 5. PRICE FILTER
+      if (selectedPrice !== 'ALL') {
+        const matchesPrice = movieShows.some((show) => {
+          if (show.price == null) return true;
+          const price = Number(show.price);
+          if (selectedPrice === '100-200') return price >= 100 && price <= 200;
+          if (selectedPrice === '201-350') return price > 200 && price <= 350;
+          if (selectedPrice === 'ABOVE-350') return price > 350;
+          return true;
+        });
+        if (!matchesPrice) return false;
+      }
+
       return true;
     });
-  }, [cityMovies, selectedGenres, selectedLanguages, selectedFormats, data]);
+  }, [movies, shows, theatres, cities, selectedCity, searchTerm, selectedFormat, selectedTime, selectedPrice]);
 
-  const toggleValue = (value, setter, selected) => {
-    setter((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]));
-  };
-
-  const clearFilters = () => {
-    setSelectedLanguages([]);
-    setSelectedGenres([]);
-    setSelectedFormats([]);
+  // Reset Filters Function
+  const handleResetFilters = () => {
+    setSearchTerm('');
+    setSelectedDate(today);
+    setSelectedFormat('All');
+    setSelectedTime('ALL');
+    setSelectedPrice('ALL');
   };
 
   return (
     <div className="min-h-screen bg-gray-100 text-gray-900 pb-16">
-      <section className="bms-home-hero">
-        <div className="bms-hero-bg" style={{ backgroundImage: `url(${cityMovies[0]?.bannerUrl || ''})` }}>
-          <div className="bms-hero-overlay">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
-              <div className="bms-hero-top">
-                <div className="bms-hero-copy-wrapper">
-                  <span className="bms-hero-badge">Now Showing in {selectedCity?.name || 'Your City'}</span>
-                  <h1 className="bms-hero-title">Find movie shows, cinemas and offers near you</h1>
-                  <p className="bms-hero-copy">Search for movies, filter by language or genre, and book tickets instantly.</p>
-                </div>
-                <div className="bms-hero-search-wrap">
-                  <input
-                    type="text"
-                    placeholder="Search for Movies, Events, Plays, Sports and Activities"
-                    className="bms-hero-search"
-                    onClick={() => {}}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
 
-      <section className="bms-home-main max-w-7xl mx-auto px-4 sm:px-6 mt-8">
-        <div className="bms-home-grid">
-          <aside className="bms-filter-panel">
-            <div className="bms-filter-card">
-              <h2>Filters</h2>
+        {/* Bootstrap-style Row / Tailwind 12-Column Grid */}
+        <div className="grid grid-cols-12 gap-6">
 
-              <div className="bms-filter-group">
-                <div className="bms-filter-group-head">
-                  <span>Languages</span>
-                  <button className="bms-link-button" type="button" onClick={() => setSelectedLanguages([])}>Clear</button>
-                </div>
-                <div className="bms-filter-tags">
-                  {allLanguages.map((language) => (
-                    <button
-                      key={language}
-                      type="button"
-                      className={`bms-filter-chip ${selectedLanguages.includes(language) ? 'active' : ''}`}
-                      onClick={() => toggleValue(language, setSelectedLanguages, selectedLanguages)}
-                    >
-                      {language}
-                    </button>
-                  ))}
-                </div>
+          {/* Column 3: Left Sidebar (FilterBar) */}
+          {/* <aside className="col-span-9 lg:col-span-3">
+            <FilterBar
+              selectedDate={selectedDate}
+              onSelectDate={setSelectedDate}
+              selectedFormat={selectedFormat}
+              onSelectFormat={setSelectedFormat}
+              selectedTime={selectedTime}
+              onSelectTime={setSelectedTime}
+              selectedPrice={selectedPrice}
+              onSelectPrice={setSelectedPrice}
+              onResetFilters={handleResetFilters}
+            />
+          </aside> */}
+
+          {/* Column 9: Main Movie Section */}
+          <main className="col-span-12 lg:col-span-9">
+            {/* Control Header & Live Search Bar */}
+            <div className="bg-white p-5 rounded-2xl border border-gray-200 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">              
+
+              <div style={{ textAlign: "center" }}>
+                <h1 className="text-xl font-bold text-gray-900">
+                  Movies in {selectedCity?.name || "All Cities"}
+                </h1>
+
+                <p className="text-sm text-gray-500 mt-0.5">
+                  Showing {filteredMovies.length} active titles
+                </p>
               </div>
 
-              <div className="bms-filter-group">
-                <div className="bms-filter-group-head">
-                  <span>Genres</span>
-                  <button className="bms-link-button" type="button" onClick={() => setSelectedGenres([])}>Clear</button>
-                </div>
-                <div className="bms-filter-tags">
-                  {allGenres.map((genre) => (
-                    <button
-                      key={genre}
-                      type="button"
-                      className={`bms-filter-chip ${selectedGenres.includes(genre) ? 'active' : ''}`}
-                      onClick={() => toggleValue(genre, setSelectedGenres, selectedGenres)}
-                    >
-                      {genre}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bms-filter-group">
-                <div className="bms-filter-group-head">
-                  <span>Format</span>
-                  <button className="bms-link-button" type="button" onClick={() => setSelectedFormats([])}>Clear</button>
-                </div>
-                <div className="bms-filter-tags">
-                  {allFormats.map((format) => (
-                    <button
-                      key={format}
-                      type="button"
-                      className={`bms-filter-chip ${selectedFormats.includes(format) ? 'active' : ''}`}
-                      onClick={() => toggleValue(format, setSelectedFormats, selectedFormats)}
-                    >
-                      {format}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <button type="button" className="bms-browse-btn" onClick={() => navigate('/shows')}>Browse by Cinemas</button>
-              <button type="button" className="bms-clear-all-btn" onClick={clearFilters}>Clear All</button>
-            </div>
-          </aside>
-
-          <div className="bms-movie-content">
-            <div className="bms-movie-header">
-              <div>
-                <h2>Movies in {selectedCity?.name}</h2>
-                <p className="text-sm text-gray-500">{filteredMovies.length} active titles</p>
-              </div>
-              <div className="bms-movie-tags">
-                {allLanguages.slice(0, 7).map((tag) => (
-                  <span key={tag} className="bms-movie-tag">{tag}</span>
-                ))}
-              </div>
+              {/* Dynamic Real-time Search Input */}
+              {/* <div className="relative w-full md:w-80">
+                <input type="text"
+                  placeholder="Search movie, genre, or city..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full bg-gray-50 border border-gray-200 text-sm text-gray-800 rounded-xl px-4 py-2.5 pl-9 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition-all"
+                />               
+              </div> */}
             </div>
 
-            <div className="bms-coming-soon-banner">
-              <span>Coming Soon</span>
-              <a href="#" className="bms-coming-soon-link">Explore Upcoming Movies ›</a>
-            </div>
-
-            <div className="bms-movie-grid">
-              {filteredMovies.map((movie) => (
-                <div
-                  key={movie.id}
-                  className="bms-movie-card"
-                  onClick={() => navigate(`/movie/${movie.id}`)}
+            {/* Movie Listing Grid / Fallback UI */}
+            {filteredMovies.length > 0 ? (
+              <MovieList movies={filteredMovies} />
+            ) : (
+              <div className="text-center py-16 bg-white rounded-2xl border border-gray-200 shadow-xs">
+                <p className="text-base font-semibold text-gray-700">
+                  {searchTerm ? `No movies found matching "${searchTerm}"` : 'No movies found matching the selected filters.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="mt-4 px-4 py-2 bg-rose-600 text-white rounded-lg text-xs font-semibold hover:bg-rose-700 transition-colors cursor-pointer"
                 >
-                  <img src={movie.images?.poster?.medium || movie.posterUrl} alt={movie.title} />
-                  <div className="bms-movie-card-body">
-                    <div className="bms-movie-card-top">
-                      <span className="bms-movie-rate">⭐ {movie.rating}</span>
-                      <span className="bms-movie-votes">{movie.votesCount?.toLocaleString()} Votes</span>
-                    </div>
-                    <h3>{movie.title}</h3>
-                    <p>{movie.genres?.join('/')}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+                  Clear All Filters
+                </button>
+              </div>
+            )}
+          </main>
+
         </div>
-      </section>
+      </div>
     </div>
   );
 }
 
-export default HomePage;
+export default HomePage; 

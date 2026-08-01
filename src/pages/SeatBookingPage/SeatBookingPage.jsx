@@ -1,113 +1,204 @@
-import React, { useContext, useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { BmsContext } from "../../context/BmsContext";
+import { BmsContext } from '../../context/BmsContext';
+import './SeatBookingPage.css';
 
-function SeatBookingPage() {
+const SeatBookingPage = () => {
   const { showId } = useParams();
   const navigate = useNavigate();
   const { data } = useContext(BmsContext);
 
-  const show = data?.shows?.find((s) => s.id === showId);
-  const movie = data?.movies?.find((m) => m.id === show?.movieId);
-  const theatre = data?.theatres?.find((t) => t.id === show?.theatreId);
+  // Quick state for ticket quantity and selected seats
+  const [ticketCount, setTicketCount] = useState(2);
+  const [selectedTime, setSelectedTime] = useState('05:15 PM');
+  const [selectedSeats, setSelectedSeats] = useState(['E09', 'E10']);
 
-  const [selectedSeats, setSelectedSeats] = useState([]);
-  const ticketPrice = show?.price || 250;
+  // Available times array matching the header
+  const timeSlots = [
+    { time: '02:15 PM', status: 'available' },
+    { time: '05:15 PM', status: 'active' },
+    { time: '08:15 PM', status: 'available' },
+    { time: '11:15 PM', status: 'available' },
+  ];
 
-  // Mock seat layout (5 rows x 8 seats)
-  const rows = ['A', 'B', 'C', 'D', 'E'];
-  const seatNumbers = [1, 2, 3, 4, 5, 6, 7, 8];
+  // Layout Structure Definition
+  const seatLayout = [
+    {
+      category: 'PRIME ROWS',
+      price: 270,
+      rows: [
+        { rowLabel: 'A', left: [1, 2, 3, 4], right: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], bestsellers: [3, 12, 13], sold: [7, 8, 9, 10, 11, 14, 15, 16, 17] },
+        { rowLabel: 'B', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10], sold: [5, 6, 7, 8, 11, 12, 13, 14, 15] },
+        { rowLabel: 'C', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+        { rowLabel: 'D', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+        { rowLabel: 'E', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10], sold: [5, 6, 7, 8, 11, 12, 13, 14] },
+        { rowLabel: 'F', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9], sold: [5, 6, 7, 8, 10, 11, 12, 13, 14, 15] },
+        { rowLabel: 'G', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+        { rowLabel: 'H', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+      ]
+    },
+    {
+      category: 'CLASSIC PLUS ROWS',
+      price: 230,
+      rows: [
+        { rowLabel: 'I', left: [], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [6, 8, 9, 10, 11], sold: [5, 7, 12, 13, 14, 15] },
+        { rowLabel: 'J', left: [], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10, 11], sold: [5, 6, 7, 8, 12, 13, 14, 15] },
+      ]
+    }
+  ];
 
-  const toggleSeat = (seatCode) => {
-    if (selectedSeats.includes(seatCode)) {
-      setSelectedSeats(selectedSeats.filter((s) => s !== seatCode));
+  const handleSeatClick = (seatId, isSold) => {
+    if (isSold) return;
+    if (selectedSeats.includes(seatId)) {
+      setSelectedSeats(selectedSeats.filter(id => id !== seatId));
     } else {
-      setSelectedSeats([...selectedSeats, seatCode]);
+      setSelectedSeats([...selectedSeats, seatId]);
     }
   };
 
-  const handleBooking = () => {
-    const booking = {
-      movie,
-      theatre,
-      show,
-      seats: selectedSeats,
-      total: selectedSeats.length * ticketPrice
-    };
-    navigate('/summary', { state: booking });
+  const calculateTotal = () => {
+    // Basic price estimation based on selected counts
+    return selectedSeats.length * 270;
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white pb-20">
-      {/* Top Header */}
-      <div className="bg-slate-800 p-4 border-b border-slate-700">
-        <div className="max-w-4xl mx-auto flex justify-between items-center">
-          <div>
-            <h1 className="text-xl font-bold">{movie?.title || 'Seat Selection'}</h1>
-            <p className="text-xs text-gray-400">{theatre?.name} | {show?.startTime || '02:30 PM'}</p>
+    <div className="bms-seat-layout-page">
+      {/* 1. Header Bar */}
+      <header className="bms-seat-header">
+        <div className="bms-header-left">
+          <button className="bms-back-btn" onClick={() => navigate(-1)}>‹</button>
+          <div className="bms-title-info">
+            <h2>Dhamaal 4 - Hindi</h2>
+            <p>INOX Megaplex Phoenix Mall of the Millennium Wakad | Thu, 30 July, 2026 | {selectedTime}</p>
           </div>
-          <button onClick={() => navigate(-1)} className="text-xs bg-slate-700 px-3 py-1.5 rounded">
-            Cancel
+        </div>
+        <div className="bms-header-right">
+          <button className="bms-tickets-edit-btn">
+            ✏️ {selectedSeats.length || ticketCount} Tickets
           </button>
         </div>
+      </header>
+
+      {/* 2. Showtime Selector Pills Bar */}
+      <div className="bms-timeslot-bar">
+        {timeSlots.map((slot, index) => (
+          <button
+            key={index}
+            className={`bms-time-pill ${selectedTime === slot.time ? 'active' : ''}`}
+            onClick={() => setSelectedTime(slot.time)}
+          >
+            {slot.time}
+          </button>
+        ))}
       </div>
 
-      {/* Screen & Seat Grid */}
-      <div className="max-w-2xl mx-auto px-4 mt-8 flex flex-col items-center">
-        {/* Cinema Screen Banner */}
-        <div className="w-full bg-cyan-500/20 text-cyan-300 text-center text-xs py-1.5 rounded-t-xl mb-10 border-t-2 border-cyan-400 shadow-lg">
-          SCREEN THIS WAY
-        </div>
+      {/* 3. Main Interactive Seat Canvas */}
+      <main className="bms-seat-canvas">
+        {seatLayout.map((tier, tierIdx) => (
+          <div key={tierIdx} className="bms-tier-section">
+            <div className="bms-tier-header">
+              ₹{tier.price} {tier.category}
+            </div>
 
-        {/* Seat Matrix */}
-        <div className="space-y-3">
-          {rows.map((row) => (
-            <div key={row} className="flex items-center gap-3">
-              <span className="w-4 text-xs font-bold text-gray-500">{row}</span>
-              <div className="flex gap-2">
-                {seatNumbers.map((num) => {
-                  const seatCode = `${row}${num}`;
-                  const isSelected = selectedSeats.includes(seatCode);
+            {tier.rows.map((row) => (
+              <div key={row.rowLabel} className="bms-seat-row">
+                <span className="bms-row-label">{row.rowLabel}</span>
+                
+                {/* Left Block */}
+                {row.left.length > 0 && (
+                  <div className="bms-seat-block">
+                    {row.left.map((num) => {
+                      const seatId = `${row.rowLabel}${num < 10 ? '0' + num : num}`;
+                      const isSold = row.sold?.includes(num);
+                      const isBestseller = row.bestsellers?.includes(num);
+                      const isSelected = selectedSeats.includes(seatId);
 
-                  return (
-                    <button
-                      key={seatCode}
-                      onClick={() => toggleSeat(seatCode)}
-                      className={`w-8 h-8 rounded text-xs font-semibold transition ${
-                        isSelected
-                          ? 'bg-[#F84464] text-white shadow-md'
-                          : 'bg-slate-800 hover:bg-slate-700 text-green-400 border border-green-500/40'
-                      }`}
-                    >
-                      {num}
-                    </button>
-                  );
-                })}
+                      return (
+                        <button
+                          key={seatId}
+                          disabled={isSold}
+                          onClick={() => handleSeatClick(seatId, isSold)}
+                          className={`bms-seat ${
+                            isSold ? 'sold' : isSelected ? 'selected' : isBestseller ? 'bestseller' : 'available'
+                          }`}
+                        >
+                          {num < 10 ? `0${num}` : num}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Right / Center Block */}
+                <div className="bms-seat-block">
+                  {row.right.map((num) => {
+                    const seatId = `${row.rowLabel}${num < 10 ? '0' + num : num}`;
+                    const isSold = row.sold?.includes(num);
+                    const isBestseller = row.bestsellers?.includes(num);
+                    const isSelected = selectedSeats.includes(seatId);
+
+                    return (
+                      <button
+                        key={seatId}
+                        disabled={isSold}
+                        onClick={() => handleSeatClick(seatId, isSold)}
+                        className={`bms-seat ${
+                          isSold ? 'sold' : isSelected ? 'selected' : isBestseller ? 'bestseller' : 'available'
+                        }`}
+                      >
+                        {num < 10 ? `0${num}` : num}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Bottom Sticky Payment Bar */}
-      {selectedSeats.length > 0 && (
-        <div className="fixed bottom-0 inset-x-0 bg-slate-800 border-t border-slate-700 p-4 shadow-2xl">
-          <div className="max-w-2xl mx-auto flex justify-between items-center">
-            <div>
-              <p className="text-xs text-gray-400">Seats: <span className="text-white font-bold">{selectedSeats.join(', ')}</span></p>
-              <p className="text-lg font-bold text-emerald-400">Total: ₹{selectedSeats.length * ticketPrice}</p>
-            </div>
-            <button
-              onClick={handleBooking}
-              className="bg-[#F84464] hover:bg-[#d83350] text-white font-bold px-6 py-2.5 rounded-lg transition"
-            >
-              Pay Now
-            </button>
+            ))}
           </div>
+        ))}
+
+        {/* Zoom Controls Overlay */}
+        <div className="bms-zoom-widget">
+          <div className="bms-zoom-tooltip">The layout can be zoomed in/out</div>
+          <div className="bms-zoom-btns">
+            <button className="bms-zoom-btn">🔍+</button>
+            <button className="bms-zoom-btn">🔍-</button>
+          </div>
+        </div>
+      </main>
+
+      {/* 4. Legend Bar */}
+      <footer className="bms-seat-legend">
+        <div className="bms-legend-item">
+          <span className="bms-legend-box available"></span> Available
+        </div>
+        <div className="bms-legend-item">
+          <span className="bms-legend-box sold"></span> Sold
+        </div>
+        <div className="bms-legend-item">
+          <span className="bms-legend-box bestseller"></span> Bestseller ℹ️
+        </div>
+        <div className="bms-legend-item">
+          <span className="bms-legend-box selected"></span> Selected
+        </div>
+      </footer>
+
+      {/* 5. Checkout Footer Bar */}
+      {selectedSeats.length > 0 && (
+        <div className="bms-pay-footer">
+          <div className="bms-pay-info">
+            <span className="bms-bank-badge">🔴</span>
+            <span>Enjoy B1G1 Ticket Free!* with Bandhan Bank Legacy Debit Cards</span>
+          </div>
+          <button 
+            className="bms-pay-btn"
+            onClick={() => navigate('/summary', { state: { selectedSeats, totalAmount: calculateTotal() } })}
+          >
+            Pay ₹{calculateTotal()}
+          </button>
         </div>
       )}
     </div>
   );
-}
+};
 
 export default SeatBookingPage;

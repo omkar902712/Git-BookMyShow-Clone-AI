@@ -8,6 +8,7 @@ export const BmsContext = createContext();
 export const BmsProvider = ({ children }) => {
   const [data, setData] = useState(null);
   const [selectedCity, setSelectedCity] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     // Generate all records in browser memory when the app mounts
@@ -40,6 +41,8 @@ export const BmsProvider = ({ children }) => {
         data,              // Contains: cities, movies, theatres, shows, events, reviews, etc.
         selectedCity,      // Currently active city object (e.g., { id: 'city_1', name: 'Mumbai' })
         setSelectedCity,   // Function to update active city when selected in Navbar
+        searchTerm,        // Shared search input value for Home and Navbar
+        setSearchTerm,     // Update shared search term from Navbar or Home filters
       }}
     >
       {children}
