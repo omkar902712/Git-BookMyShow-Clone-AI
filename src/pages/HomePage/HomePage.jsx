@@ -21,6 +21,10 @@ function HomePage() {
   const theatres = data?.theatres || [];
   const cities = data?.cities || [];
 
+  // Determine whether the search term is a city name
+  const matchedSearchCity = cities.find((city) => city.name.toLowerCase() === (searchTerm || '').toLowerCase().trim());
+  const headerCityName = matchedSearchCity?.name || selectedCity?.name || 'All Cities';
+
   // Filter Logic: Search, City Context, Format, Time, and Price
   const filteredMovies = useMemo(() => {
     const query = (searchTerm || '').toLowerCase().trim();
@@ -139,7 +143,7 @@ function HomePage() {
 
               <div style={{ textAlign: "center" }}>
                 <h1 className="text-xl font-bold text-gray-900">
-                  Movies in {selectedCity?.name || "All Cities"}
+                  Movies in {headerCityName}
                 </h1>
 
                 <p className="text-sm text-gray-500 mt-0.5">

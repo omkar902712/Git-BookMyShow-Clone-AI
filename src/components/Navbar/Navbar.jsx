@@ -88,7 +88,7 @@ function Navbar() {
               onClick={() => setCityPanelOpen((prev) => !prev)}
             >
               <span className="text-xs text-gray-300 mr-1.5 hidden sm:inline">Location:</span>
-              <span>{selectedCity?.name || 'Select City'}</span>
+              <span>{selectedCity?.name || 'Choose City'}</span>
               <span className={`bms-city-chevron ${cityPanelOpen ? 'open' : ''}`} />
             </button>
           </div>
@@ -115,7 +115,7 @@ function Navbar() {
                 </button>
               </div>
 
-              <div className="bms-city-search-container">
+              {/* <div className="bms-city-search-container">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="11" cy="11" r="8" />
                   <path d="M21 21l-4.35-4.35" />
@@ -127,11 +127,9 @@ function Navbar() {
                   className="bms-city-search-input"
                   placeholder="Search for your city"
                 />
-              </div>
+              </div> */}
 
-              <button
-                type="button"
-                className="bms-city-detect-btn"
+              {/* <button type="button" className="bms-city-detect-btn"
                 onClick={() => {
                   const defaultMetro = data?.cities?.find((city) => city.isPopular);
                   if (defaultMetro) handleCitySelect(defaultMetro);
@@ -139,7 +137,7 @@ function Navbar() {
               >
                 <span className="bms-city-detect-icon">📍</span>
                 Detect my location
-              </button>
+              </button> */}
 
               <div className="bms-city-list-title">Metro Cities</div>
               <div className="bms-city-grid">
@@ -161,7 +159,7 @@ function Navbar() {
                 ) || []}
               </div>
 
-              <div className="bms-city-panel-footer">
+              {/* <div className="bms-city-panel-footer">
                 <button
                   type="button"
                   className="bms-city-view-all"
@@ -169,7 +167,7 @@ function Navbar() {
                 >
                   View All Cities
                 </button>
-              </div>
+              </div> */}
             </div>
           </div>
         )}

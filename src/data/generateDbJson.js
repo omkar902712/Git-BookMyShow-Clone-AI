@@ -39,7 +39,7 @@ export function buildCompleteBmsDataset() {
         id: `city_${cityId++}`,
         name: cityName,
         state: state,
-        isPopular: ['Mumbai', 'Bengaluru', 'Delhi NCR', 'Hyderabad', 'Chennai', 'Pune', 'Kolkata'].includes(cityName)
+        isPopular: ['Mumbai', 'Pune', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kolkata'].includes(cityName)
       });
     });
   });
