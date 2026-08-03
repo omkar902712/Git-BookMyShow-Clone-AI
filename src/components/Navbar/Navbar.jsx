@@ -1,10 +1,21 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { BmsContext } from '../../context/BmsContext';
-import './Navbar.css'; // Importing external component CSS
+import './Navbar.css';
 import { Link } from 'react-router-dom';
+import { GoogleLogin, googleLogout } from '@react-oauth/google';
+import { jwtDecode } from 'jwt-decode';
 
 function Navbar() {
-  const { data, selectedCity, setSelectedCity, searchTerm = '', setSearchTerm = () => {} } = useContext(BmsContext);
+  const {
+    data,
+    selectedCity,
+    setSelectedCity,
+    searchTerm = '',
+    setSearchTerm = () => {},
+    user,
+    loginUser,
+    logout,
+  } = useContext(BmsContext);
   const [cityPanelOpen, setCityPanelOpen] = useState(false);
   const [citySearch, setCitySearch] = useState('');
   const cityButtonRef = useRef(null);
@@ -14,6 +25,19 @@ function Navbar() {
     setSelectedCity(city);
     setCityPanelOpen(false);
     setCitySearch('');
+  };
+
+  // Called on successful Google Login
+  const handleSuccess = (credentialResponse) => {
+    const userInfo = jwtDecode(credentialResponse.credential);
+    console.log("Logged in user:", userInfo);
+    loginUser(userInfo);
+  };
+
+  // Called when user clicks Log Out
+  const handleLogout = () => {
+    googleLogout();
+    logout();
   };
 
   useEffect(() => {
@@ -47,8 +71,8 @@ function Navbar() {
         <div className="flex items-center gap-6 flex-1">
           <div className="flex items-center cursor-pointer select-none">
             <span className="text-2xl bms-brand-text text-white">
-              <Link to="/">
-                <h3>Book My Show - Clone </h3>
+              <Link to="/" onClick={() => setSelectedCity(null)}>
+                <h3>Book My Show - Clone</h3>
               </Link>
             </span>
           </div>
@@ -78,7 +102,7 @@ function Navbar() {
           </div>
         </div>
 
-        {/* Right: Location & Sign In */}
+        {/* Right: Location & Google Auth / Profile */}
         <div className="flex items-center gap-4 flex-shrink-0">
           <div className="relative flex items-center">
             <button
@@ -88,16 +112,68 @@ function Navbar() {
               onClick={() => setCityPanelOpen((prev) => !prev)}
             >
               <span className="text-xs text-gray-300 mr-1.5 hidden sm:inline">Location:</span>
-              <span>{selectedCity?.name || 'Choose City'}</span>
+              <span>{selectedCity?.name || 'Select City'}</span>
               <span className={`bms-city-chevron ${cityPanelOpen ? 'open' : ''}`} />
             </button>
           </div>
 
-          <button className="bms-signin-btn">
-            Sign in
-          </button>
+          {/* Google Login / User Profile Display */}
+          {!user ? (
+            <GoogleLogin
+              onSuccess={handleSuccess}
+              onError={() => console.log('Login Failed')}
+            />
+          ) : (
+            <div className="flex items-center gap-2">
+              {user.picture ? (
+                <img
+                  src={user.picture}
+                  alt="User Profile"
+                  referrerPolicy="no-referrer"
+                  style={{
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '9999px',
+                    border: '1px solid #ffffff',
+                    objectFit: 'cover',
+                  }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '9999px',
+                    backgroundColor: '#dc2626',
+                    color: '#ffffff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    fontSize: '0.75rem',
+                    lineHeight: 1,
+                  }}
+                >
+                  {user.name?.charAt(0)}
+                </div>
+              )}
+
+              <span style={{ color: '#ffffff', fontSize: '0.75rem', fontWeight: 500, whiteSpace: 'nowrap' }}>
+                {user.name}
+              </span>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="btn btn-primary bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1.5 rounded transition ml-1"
+              >
+                Log Out
+              </button>
+            </div>
+          )}
         </div>
 
+        {/* City Selection Panel */}
         {cityPanelOpen && (
           <div className="bms-city-overlay">
             <div className="bms-city-panel-full" ref={cityPanelRef}>
@@ -114,30 +190,6 @@ function Navbar() {
                   ×
                 </button>
               </div>
-
-              {/* <div className="bms-city-search-container">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="M21 21l-4.35-4.35" />
-                </svg>
-                <input
-                  value={citySearch}
-                  onChange={(e) => setCitySearch(e.target.value)}
-                  type="text"
-                  className="bms-city-search-input"
-                  placeholder="Search for your city"
-                />
-              </div> */}
-
-              {/* <button type="button" className="bms-city-detect-btn"
-                onClick={() => {
-                  const defaultMetro = data?.cities?.find((city) => city.isPopular);
-                  if (defaultMetro) handleCitySelect(defaultMetro);
-                }}
-              >
-                <span className="bms-city-detect-icon">📍</span>
-                Detect my location
-              </button> */}
 
               <div className="bms-city-list-title">Metro Cities</div>
               <div className="bms-city-grid">
@@ -158,16 +210,6 @@ function Navbar() {
                     ))
                 ) || []}
               </div>
-
-              {/* <div className="bms-city-panel-footer">
-                <button
-                  type="button"
-                  className="bms-city-view-all"
-                  onClick={() => setCitySearch('')}
-                >
-                  View All Cities
-                </button>
-              </div> */}
             </div>
           </div>
         )}

@@ -157,13 +157,13 @@ const SeatBookingPage = () => {
         ))}
 
         {/* Zoom Controls Overlay */}
-        <div className="bms-zoom-widget">
+        {/* <div className="bms-zoom-widget">
           <div className="bms-zoom-tooltip">The layout can be zoomed in/out</div>
           <div className="bms-zoom-btns">
             <button className="bms-zoom-btn">🔍+</button>
             <button className="bms-zoom-btn">🔍-</button>
           </div>
-        </div>
+        </div> */}
       </main>
 
       {/* 4. Legend Bar */}

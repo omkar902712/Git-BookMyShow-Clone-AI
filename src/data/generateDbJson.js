@@ -36,8 +36,8 @@ export function buildCompleteBmsDataset() {
   Object.entries(STATES_AND_CITIES).forEach(([state, cityList]) => {
     cityList.forEach((cityName) => {
       cities.push({
-        id: `city_${cityId++}`,
-        name: cityName,
+        id: `city_${cityId++}`, 
+        name: cityName,  
         state: state,
         isPopular: ['Mumbai', 'Pune', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kolkata'].includes(cityName)
       });

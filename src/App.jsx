@@ -1,6 +1,6 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { BmsProvider } from './context/BmsContext';
+import React, { useContext, useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BmsProvider, BmsContext } from './context/BmsContext';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 
@@ -21,6 +21,23 @@ import CityEventsPage from './pages/CityPage/Events/Events';
 import ShowsPage from './pages/ShowsPage/ShowsPage';
 import ShowTimesPage from './pages/ShowTimesPage/ShowTimesPage';
 import BuyTicketsPage from './pages/BuyTicketsPage/BuyTicketsPage';
+
+function RequireAuth({ children }) {
+  const { user } = useContext(BmsContext);
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!user) {
+      alert('Please login before accessing this page.');
+    }
+  }, [user]);
+
+  if (!user) {
+    return <Navigate to="/" replace state={{ from: location }} />;
+  }
+
+  return children;
+}
 
 function App() {
   return (
@@ -50,15 +67,15 @@ function App() {
               <Route path="/movie/:id" element={<MovieDetailPage />} />
 
               {/* 4. Ticket Booking & Showtimes Routes */}
-              <Route path="/shows/:movieId" element={<ShowsPage />} />
-              <Route path="/buytickets/:movieId" element={<BuyTicketsPage />} />
-              <Route path="/buytickets/:id" element={<BuyTicketsPage />} />
+              <Route path="/shows/:movieId" element={<RequireAuth><ShowsPage /></RequireAuth>} />
+              <Route path="/buytickets/:movieId" element={<RequireAuth><BuyTicketsPage /></RequireAuth>} />
+              <Route path="/buytickets/:id" element={<RequireAuth><BuyTicketsPage /></RequireAuth>} />
 
               {/* 5. Seat Booking Layout */}
-              <Route path="/booking/:showId" element={<SeatBookingPage />} />
+              <Route path="/booking/:showId" element={<RequireAuth><SeatBookingPage /></RequireAuth>} />
 
               {/* 6. Booking Summary & Checkout */}
-              <Route path="/summary" element={<BookingSummaryPage />} />
+              <Route path="/summary" element={<RequireAuth><BookingSummaryPage /></RequireAuth>} />
 
               {/* Fallback redirect for invalid URLs */}
               <Route path="*" element={<Navigate to="/" replace />} />

@@ -9,17 +9,14 @@ export const BmsProvider = ({ children }) => {
   const [data, setData] = useState(null);
   const [selectedCity, setSelectedCity] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     // Generate all records in browser memory when the app mounts
     const fullDataset = buildCompleteBmsDataset();
     setData(fullDataset);
 
-    // Set a default city (e.g., Mumbai or the first popular city)
-    if (fullDataset?.cities?.length > 0) {
-      const defaultCity = fullDataset.cities.find((c) => c.isPopular) || fullDataset.cities[0];
-      setSelectedCity(defaultCity);
-    }
+    // Do not preselect a city on first load; user should choose their city manually.
   }, []);
 
   // Show a loading screen while generating the dataset
@@ -34,6 +31,14 @@ export const BmsProvider = ({ children }) => {
     );
   }
 
+  const loginUser = (userInfo) => {
+    setUser(userInfo);
+  };
+
+  const logout = () => {
+    setUser(null);
+  };
+
   // 3. Share data & state functions across the entire app
   return (
     <BmsContext.Provider
@@ -43,6 +48,9 @@ export const BmsProvider = ({ children }) => {
         setSelectedCity,   // Function to update active city when selected in Navbar
         searchTerm,        // Shared search input value for Home and Navbar
         setSearchTerm,     // Update shared search term from Navbar or Home filters
+        user,              // Currently logged in Google user info
+        loginUser,         // Set authenticated user after Google login
+        logout,            // Clear authentication state on logout
       }}
     >
       {children}
