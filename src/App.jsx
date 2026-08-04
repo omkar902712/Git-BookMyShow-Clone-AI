@@ -21,6 +21,7 @@ import CityEventsPage from './pages/CityPage/Events/Events';
 import ShowsPage from './pages/ShowsPage/ShowsPage';
 import ShowTimesPage from './pages/ShowTimesPage/ShowTimesPage';
 import BuyTicketsPage from './pages/BuyTicketsPage/BuyTicketsPage';
+import Payment from './components/Payment/Payment';
 
 function RequireAuth({ children }) {
   const { user } = useContext(BmsContext);
@@ -75,7 +76,10 @@ function App() {
               <Route path="/booking/:showId" element={<RequireAuth><SeatBookingPage /></RequireAuth>} />
 
               {/* 6. Booking Summary & Checkout */}
-              <Route path="/summary" element={<RequireAuth><BookingSummaryPage /></RequireAuth>} />
+              <Route path="/summary" element={<BookingSummaryPage />} />
+
+              {/* 7. Payment Page */}
+              <Route path="/payment" element={<Payment />} />
 
               {/* Fallback redirect for invalid URLs */}
               <Route path="*" element={<Navigate to="/" replace />} />

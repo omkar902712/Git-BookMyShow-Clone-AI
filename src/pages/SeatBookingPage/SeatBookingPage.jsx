@@ -61,6 +61,30 @@ const SeatBookingPage = () => {
     return selectedSeats.length * 270;
   };
 
+  const handleProceedToSummary = () => {
+    const summaryData = {
+      movie: {
+        title: 'Dhamaal 4',
+        posterUrl: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=400&q=80'
+      },
+      theatre: {
+        name: 'INOX Megaplex Phoenix Mall of the Millennium Wakad'
+      },
+      show: {
+        showTime: selectedTime,
+        format: '2D',
+        language: 'Hindi'
+      },
+      seats: selectedSeats,
+      total: calculateTotal(),
+      selectedSeats,
+      totalAmount: calculateTotal()
+    };
+
+    localStorage.setItem('bms_booking_summary', JSON.stringify(summaryData));
+    navigate('/summary', { state: summaryData });
+  };
+
   return (
     <div className="bms-seat-layout-page">
       {/* 1. Header Bar */}
@@ -191,7 +215,7 @@ const SeatBookingPage = () => {
           </div>
           <button 
             className="bms-pay-btn"
-            onClick={() => navigate('/summary', { state: { selectedSeats, totalAmount: calculateTotal() } })}
+            onClick={handleProceedToSummary}
           >
             Pay ₹{calculateTotal()}
           </button>

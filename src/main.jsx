@@ -1,16 +1,31 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { GoogleOAuthProvider } from '@react-oauth/google';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
 
-// Paste your copied Client ID inside these quotes:
-const CLIENT_ID = '357002852843-0p0l6enign7ivkulgvavhrgimj0iqlkt.apps.googleusercontent.com';
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 
-createRoot(document.getElementById('root')).render(
+// Google OAuth Client ID
+const GOOGLE_CLIENT_ID =
+  "357002852843-0p0l6enign7ivkulgvavhrgimj0iqlkt.apps.googleusercontent.com";
+
+// PayPal Sandbox Client ID
+const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID || "sb";
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <GoogleOAuthProvider clientId={CLIENT_ID}>
-      <App />
-    </GoogleOAuthProvider> 
-  </StrictMode>,
-)
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+      <PayPalScriptProvider
+        options={{
+          clientId: PAYPAL_CLIENT_ID,
+          currency: "USD",
+          intent: "capture",
+          components: "buttons",
+        }}
+      >
+        <App />
+      </PayPalScriptProvider>
+    </GoogleOAuthProvider>
+  </StrictMode>
+);
