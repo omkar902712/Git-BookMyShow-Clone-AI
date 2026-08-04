@@ -463,9 +463,8 @@
   .bms-poster-card {
     width: 280px;
   }
-}
-
+  
   .bms-review-grid {
     grid-template-columns: 1fr;
   }
-} 
+}

@@ -79,7 +79,7 @@ function App() {
               <Route path="/summary" element={<BookingSummaryPage />} />
 
               {/* 7. Payment Page */}
-              <Route path="/payment" element={<Payment />} />
+              {/* <Route path="/payment" element={<Payment />} /> */}
 
               {/* Fallback redirect for invalid URLs */}
               <Route path="*" element={<Navigate to="/" replace />} />

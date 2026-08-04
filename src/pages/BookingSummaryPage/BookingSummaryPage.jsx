@@ -86,7 +86,9 @@ const BookingSummaryPage = () => {
               </div>
 
               <div>
-                <button onClick={() => navigate('/payment')} className="bms-cta">Proceed to Payment</button>
+                {/* <button onClick={() => navigate('/payment')} className="bms-cta">Proceed to Payment</button> */}
+
+                <button className="bms-cta">Proceed to Payment</button>
               </div>
             </div>
           </div>
