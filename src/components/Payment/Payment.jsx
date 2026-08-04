@@ -28,7 +28,7 @@ const Payment = () => {
         </div>
       </div>
     );
-  }
+  } 
 
   return (
     <div className="payment-page">
