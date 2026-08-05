@@ -468,3 +468,34 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Landscape mode adjustments for smaller devices */
+@media (orientation: landscape) and (max-width: 900px) {
+  .bms-movie-hero {
+    min-height: 360px;
+    padding: 12px 0 20px;
+  }
+
+  .bms-hero-content {
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .bms-poster-card { width: 220px; }
+  .bms-poster-image { height: 260px; }
+
+  .bms-movie-title { font-size: 1.6rem; }
+  .bms-hero-details { max-width: 520px; }
+
+  .bms-hero-content, .bms-hero-details { text-align: left; }
+}
+
+/* Extra small screens (portrait phones) */
+@media (max-width: 420px) {
+  .bms-movie-hero { min-height: 320px; padding-bottom: 12px; }
+  .bms-poster-image { height: 220px; }
+  .bms-movie-title { font-size: 1.4rem; }
+  .bms-book-tickets-btn { padding: 12px 20px; width: 100%; }
+  .bms-hero-content { gap: 16px; }
+}

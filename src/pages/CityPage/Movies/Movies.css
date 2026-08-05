@@ -163,3 +163,59 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Hide the sidebar on small screens and provide a mobile filter button */
+@media (max-width: 900px) {
+  .bms-filter-panel { display: none; }
+
+  .bms-open-filters-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 92px;
+    z-index: 60;
+    background: #f84464;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(15,23,42,0.2);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Bottom sheet */
+  .bms-filter-sheet { position: fixed; inset: 0; z-index: 50; display: none; }
+  .bms-filter-sheet.open { display: block; }
+  .bms-filter-sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+  .bms-filter-sheet-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 16px;
+    max-height: 72vh;
+    overflow: auto;
+    box-shadow: 0 -12px 40px rgba(2,6,23,0.12);
+  }
+
+  .bms-filter-sheet-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .bms-filter-sheet-body { padding-bottom: 12px; }
+  .bms-filter-sheet-footer { display:flex; gap:8px; justify-content:flex-end; margin-top:8px; }
+}
+
+/* Landscape small-screen adjustments */
+@media (orientation: landscape) and (max-width: 900px) {
+  .bms-movie-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .bms-movie-card img {
+    height: 180px;
+  }
+
+  .bms-movies-layout { padding: 0 12px 18px; }
+}

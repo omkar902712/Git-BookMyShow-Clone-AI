@@ -1,15 +1,23 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { BmsContext } from '../../context/BmsContext';
 import './Footer.css';
 
 const Footer = () => {
 	const { selectedCity } = useContext(BmsContext);
+	const [openGroup, setOpenGroup] = useState(0);
 	const cityName = selectedCity?.name || 'your city';
 
 	const moviesNowShowing = ['Spider-Man: Brand New Day', 'The Odyssey', 'Dhamaka 4', 'Jan Neta', 'Bhootam Bhayyam', 'Jana Nayagan', 'Ek Hota Malin', 'Evil Dead Burn', 'Tera Yaar Hoon Main', 'The India Story'];
 	const upcomingMovies = ['Upcoming Movies Today', 'Upcoming Movies Tomorrow', 'Upcoming Movies This Weekend'];
 	const genres = ['Drama Movies', 'Comedy Movies', 'Action Movies', 'Thriller Movies', 'Adventure Movies', 'Romantic Movies', 'Horror Movies', 'Family Movies', 'Fantasy Movies', 'Mystery Movies'];
 	const languages = ['Movies in English', 'Movies in Hindi', 'Movies in Marathi', 'Movies in Tamil', 'Movies in Telugu', 'Movies in Kannada', 'Movies in Malayalam', 'Movies in Japanese', 'Movies in Sindhi', 'Movies in Bengali'];
+
+	const footerGroups = [
+		{ title: `MOVIES NOW SHOWING IN ${cityName.toUpperCase()}`, items: moviesNowShowing },
+		{ title: 'UPCOMING MOVIES PER WEEK', items: upcomingMovies },
+		{ title: 'MOVIES BY GENRE', items: genres },
+		{ title: 'MOVIES BY LANGUAGE', items: languages },
+	];
 
 	return (
 		<footer className="bms-footer">
@@ -38,41 +46,25 @@ const Footer = () => {
 			</div>
 
 			<div className="bms-footer-links">
-				<div className="bms-footer-link-group">
-					<div className="bms-footer-link-heading">MOVIES NOW SHOWING IN {cityName.toUpperCase()}</div>
-					<div className="bms-footer-link-row">
-						{moviesNowShowing.map((movie) => (
-							<span key={movie} className="bms-footer-chip">{movie}</span>
-						))}
+				{footerGroups.map((group, index) => (
+					<div key={group.title} className={`bms-footer-link-group ${openGroup === index ? 'open' : ''}`}>
+						<button
+							type="button"
+							className="bms-footer-link-heading"
+							onClick={() => setOpenGroup(openGroup === index ? null : index)}
+						>
+							<span>{group.title}</span>
+							<span className="bms-footer-heading-icon">
+								{openGroup === index ? '−' : '+'}
+							</span>
+						</button>
+						<div className="bms-footer-link-row">
+							{group.items.map((item) => (
+								<span key={item} className="bms-footer-chip">{item}</span>
+							))}
+						</div>
 					</div>
-				</div>
-
-				<div className="bms-footer-link-group">
-					<div className="bms-footer-link-heading">UPCOMING MOVIES PER WEEK</div>
-					<div className="bms-footer-link-row">
-						{upcomingMovies.map((item) => (
-							<span key={item} className="bms-footer-chip">{item}</span>
-						))}
-					</div>
-				</div>
-
-				<div className="bms-footer-link-group">
-					<div className="bms-footer-link-heading">MOVIES BY GENRE</div>
-					<div className="bms-footer-link-row">
-						{genres.map((genre) => (
-							<span key={genre} className="bms-footer-chip">{genre}</span>
-						))}
-					</div>
-				</div>
-
-				<div className="bms-footer-link-group">
-					<div className="bms-footer-link-heading">MOVIES BY LANGUAGE</div>
-					<div className="bms-footer-link-row">
-						{languages.map((language) => (
-							<span key={language} className="bms-footer-chip">{language}</span>
-						))}
-					</div>
-				</div>
+				))}
 			</div>
 
 			<div className="bms-footer-bottom">

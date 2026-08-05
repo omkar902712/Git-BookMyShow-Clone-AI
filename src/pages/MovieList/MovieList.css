@@ -43,6 +43,34 @@
   display: block;
 }
 
+/* Responsive adjustments for smaller screens and landscape */
+@media (max-width: 900px) {
+  .movie-list-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .movie-list-poster img {
+    height: 220px;
+  }
+
+  .movie-list { padding: 12px; }
+}
+
+/* Mobile landscape: reduce poster height and spacing */
+@media (orientation: landscape) and (max-width: 900px) {
+  .movie-list-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .movie-list-poster img {
+    height: 160px;
+  }
+
+  .movie-list-title { font-size: 1.25rem; }
+}
+
 .movie-list-body {
   padding: 1rem;
 }

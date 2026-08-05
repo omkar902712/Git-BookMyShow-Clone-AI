@@ -49,6 +49,8 @@ const Movies = () => {
     });
   }, [cityMovies, selectedGenres, selectedLanguages]);
 
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
   const toggleFilter = (value, setter, selectedValues) => {
     setter((prev) =>
       prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
@@ -113,6 +115,58 @@ const Movies = () => {
           </div>
         </aside>
 
+        {/* Mobile filter bottom-sheet */}
+        <div className={`bms-filter-sheet ${mobileFiltersOpen ? 'open' : ''}`}>
+          <div className="bms-filter-sheet-backdrop" onClick={() => setMobileFiltersOpen(false)} />
+          <div className="bms-filter-sheet-panel">
+            <div className="bms-filter-sheet-header">
+              <h3>Filters</h3>
+              <button type="button" className="bms-clear-btn" onClick={() => { setSelectedGenres([]); setSelectedLanguages([]); }}>
+                Clear
+              </button>
+            </div>
+
+            <div className="bms-filter-sheet-body">
+              <div className="bms-filter-group">
+                <p className="bms-filter-title">Language</p>
+                <div className="bms-filter-options">
+                  {allLanguages.map((language) => (
+                    <button
+                      key={language}
+                      type="button"
+                      className={`bms-filter-chip ${selectedLanguages.includes(language) ? 'active' : ''}`}
+                      onClick={() => toggleFilter(language, setSelectedLanguages, selectedLanguages)}
+                    >
+                      {language}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bms-filter-group">
+                <p className="bms-filter-title">Genres</p>
+                <div className="bms-filter-options">
+                  {allGenres.map((genre) => (
+                    <button
+                      key={genre}
+                      type="button"
+                      className={`bms-filter-chip ${selectedGenres.includes(genre) ? 'active' : ''}`}
+                      onClick={() => toggleFilter(genre, setSelectedGenres, selectedGenres)}
+                    >
+                      {genre}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="bms-filter-sheet-footer">
+              <button type="button" className="bms-clear-btn" onClick={() => { setSelectedGenres([]); setSelectedLanguages([]); }}>Reset</button>
+              <button type="button" className="bms-book-tickets-btn" onClick={() => setMobileFiltersOpen(false)}>Apply</button>
+            </div>
+          </div>
+        </div>
+
         <section className="bms-movie-grid-section">
           <div className="bms-filter-summary">
             <div>
@@ -134,6 +188,8 @@ const Movies = () => {
           </div>
         </section>
       </div>
+      {/* Mobile open filters button */}
+      <button className="bms-open-filters-btn" onClick={() => setMobileFiltersOpen(true)}>Filters</button>
     </div>
   );
 };

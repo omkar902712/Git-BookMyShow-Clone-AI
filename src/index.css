@@ -14,13 +14,75 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
   background: #f9fafb;
+  overflow-x: hidden;
 }
 
 #root {
   min-height: 100vh;
 }
+
+/* Responsive utilities and layout helpers */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* Make images scale down on small screens */
+img, .bms-summary-poster, .bms-summary-poster img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Make primary CTAs full width on small screens */
+@media (max-width: 640px) {
+  .bms-cta {
+    width: 100%;
+    padding: 12px 16px;
+    box-sizing: border-box;
+  }
+
+  .bms-summary-page { padding: 16px; }
+}
+
+/* Small tweaks for very small devices */
+@media (max-width: 420px) {
+  :root { font-size: 14px; }
+}
+
+/* Breakpoint variables */
+:root {
+  --break-sm: 420px;
+  --break-md: 640px;
+  --break-lg: 900px;
+  --break-xl: 1120px;
+}
+
+/* Utility helpers */
+.row { display:flex; gap:12px; }
+.col { display:flex; flex-direction:column; gap:12px; }
+.center { display:flex; align-items:center; justify-content:center; }
+.stack-sm { gap:8px; }
+
+/* Responsive visibility helpers */
+.hide-sm { display:block; }
+@media (max-width: 640px) { .hide-sm { display:none !important; } }
+.show-sm { display:none; }
+@media (max-width: 640px) { .show-sm { display:block !important; } }
+
+/* Grid helpers */
+.grid-2-sm { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .grid-2-sm { grid-template-columns: 1fr; } }
+
+/* Utility for full-bleed actions on mobile */
+.full-mobile { width: auto; }
+@media (max-width: 640px) { .full-mobile { width: 100%; } }

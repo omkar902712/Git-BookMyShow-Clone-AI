@@ -21,3 +21,13 @@
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   }
 }
+
+/* Landscape and small-screen adjustments */
+@media (orientation: landscape) and (max-width: 900px) {
+  .bms-movies-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+  .bms-movie-card { padding: 6px; }
+}
+
+@media (max-width: 420px) {
+  .bms-movies-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.6rem; }
+}

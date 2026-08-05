@@ -27,22 +27,81 @@ const SeatBookingPage = () => {
       category: 'PRIME ROWS',
       price: 270,
       rows: [
-        { rowLabel: 'A', left: [1, 2, 3, 4], right: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], bestsellers: [3, 12, 13], sold: [7, 8, 9, 10, 11, 14, 15, 16, 17] },
-        { rowLabel: 'B', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10], sold: [5, 6, 7, 8, 11, 12, 13, 14, 15] },
-        { rowLabel: 'C', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
-        { rowLabel: 'D', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
-        { rowLabel: 'E', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10], sold: [5, 6, 7, 8, 11, 12, 13, 14] },
-        { rowLabel: 'F', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9], sold: [5, 6, 7, 8, 10, 11, 12, 13, 14, 15] },
-        { rowLabel: 'G', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
-        { rowLabel: 'H', left: [1, 2, 3, 4], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [], sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+        {
+          rowLabel: 'A',
+          left: [1, 2, 3, 4],
+          right: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], bestsellers: [3, 12, 13],
+          sold: [7, 8, 9, 10, 11, 14, 15, 16, 17]
+        },
+
+        {
+          rowLabel: 'B',
+          left: [1, 2, 3, 4],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10],
+          sold: [5, 6, 7, 8, 11, 12, 13, 14, 15]
+        },
+
+        {
+          rowLabel: 'C',
+          left: [1, 2, 3, 4],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [],
+          sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        },
+
+        {
+          rowLabel: 'D',
+          left: [1, 2, 3, 4],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [],
+          sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        },
+
+        {
+          rowLabel: 'E',
+          left: [1, 2, 3, 4],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10],
+          sold: [5, 6, 7, 8, 11, 12, 13, 14]
+        },
+
+        {
+          rowLabel: 'F',
+          left: [1, 2, 3, 4],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9],
+          sold: [5, 6, 7, 8, 10, 11, 12, 13, 14, 15]
+        },
+
+        {
+          rowLabel: 'G',
+          left: [1, 2, 3, 4],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [],
+          sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        },
+
+        {
+          rowLabel: 'H',
+          left: [1, 2, 3, 4],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [],
+          sold: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        },
       ]
     },
     {
       category: 'CLASSIC PLUS ROWS',
       price: 230,
       rows: [
-        { rowLabel: 'I', left: [], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [6, 8, 9, 10, 11], sold: [5, 7, 12, 13, 14, 15] },
-        { rowLabel: 'J', left: [], right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10, 11], sold: [5, 6, 7, 8, 12, 13, 14, 15] },
+        {
+          rowLabel: 'I',
+          left: [],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers:
+            [6, 8, 9, 10, 11],
+          sold: [5, 7, 12, 13, 14, 15]
+        },
+
+        {
+          rowLabel: 'J',
+          left: [],
+          right: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], bestsellers: [9, 10, 11],
+          sold: [5, 6, 7, 8, 12, 13, 14, 15]
+        },
       ]
     }
   ];
@@ -127,7 +186,7 @@ const SeatBookingPage = () => {
             {tier.rows.map((row) => (
               <div key={row.rowLabel} className="bms-seat-row">
                 <span className="bms-row-label">{row.rowLabel}</span>
-                
+
                 {/* Left Block */}
                 {row.left.length > 0 && (
                   <div className="bms-seat-block">
@@ -142,9 +201,8 @@ const SeatBookingPage = () => {
                           key={seatId}
                           disabled={isSold}
                           onClick={() => handleSeatClick(seatId, isSold)}
-                          className={`bms-seat ${
-                            isSold ? 'sold' : isSelected ? 'selected' : isBestseller ? 'bestseller' : 'available'
-                          }`}
+                          className={`bms-seat ${isSold ? 'sold' : isSelected ? 'selected' : isBestseller ? 'bestseller' : 'available'
+                            }`}
                         >
                           {num < 10 ? `0${num}` : num}
                         </button>
@@ -166,9 +224,8 @@ const SeatBookingPage = () => {
                         key={seatId}
                         disabled={isSold}
                         onClick={() => handleSeatClick(seatId, isSold)}
-                        className={`bms-seat ${
-                          isSold ? 'sold' : isSelected ? 'selected' : isBestseller ? 'bestseller' : 'available'
-                        }`}
+                        className={`bms-seat ${isSold ? 'sold' : isSelected ? 'selected' : isBestseller ? 'bestseller' : 'available'
+                          }`}
                       >
                         {num < 10 ? `0${num}` : num}
                       </button>
@@ -213,7 +270,7 @@ const SeatBookingPage = () => {
             <span className="bms-bank-badge">🔴</span>
             <span>Enjoy B1G1 Ticket Free!* with Bandhan Bank Legacy Debit Cards</span>
           </div>
-          <button 
+          <button
             className="bms-pay-btn"
             onClick={handleProceedToSummary}
           >

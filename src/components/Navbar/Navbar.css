@@ -263,7 +263,7 @@
 }
 
 /* Layout fallbacks (in case Tailwind isn't available) */
-.bms-navbar-header > div {
+.bms-navbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -274,26 +274,154 @@
   box-sizing: border-box;
 }
 
-.bms-navbar-header > div > div:first-child {
+.bms-navbar-left {
   display: flex;
   align-items: center;
   gap: 1rem;
   flex: 1 1 auto;
-  flex-wrap: wrap;
-}
-
-.bms-navbar-header > div > div:first-child .bms-search-box {
-  display: flex;
-  flex: 1 1 280px;
-  max-width: 520px;
+  flex-wrap: nowrap;
   min-width: 0;
 }
 
-.bms-navbar-header > div > div:last-child {
+.bms-brand-wrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.bms-search-box-wrapper {
+  flex: 1 1 280px;
+  max-width: 520px;
+  min-width: 0;
+  width: 100%;
+}
+
+.bms-navbar-actions {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   flex-shrink: 0;
+  min-width: 0;
+}
+
+.bms-search-box {
+  width: 100%;
+}
+
+.bms-user-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.bms-user-avatar,
+.bms-user-avatar-placeholder {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.bms-user-avatar {
+  object-fit: cover;
+  border: 1px solid #ffffff;
+}
+
+.bms-user-avatar-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.bms-user-name {
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.bms-navbar-inner .bms-brand-link,
+.bms-navbar-actions .bms-city-button,
+.bms-navbar-actions .bms-logout-btn,
+.bms-navbar-actions .bms-signin-btn {
+  min-width: 0;
+}
+
+/* Mobile / Landscape tweaks */
+@media (max-width: 900px) {
+  .bms-navbar-inner {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+  }
+
+  .bms-navbar-left {
+    width: 100%;
+    gap: 0.75rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .bms-navbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .bms-search-box { display: none; }
+
+  .bms-brand-text { font-size: 1rem; }
+
+  .bms-city-button { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+}
+
+@media (max-width: 640px) {
+  .bms-navbar-inner {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .bms-navbar-left {
+    width: 100%;
+    gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .bms-navbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .bms-navbar-actions > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .bms-city-button,
+  .bms-signin-btn,
+  .btn,
+  .bms-logout-btn {
+    width: auto;
+    justify-content: center;
+  }
+
+  .bms-city-button {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.7rem;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .bms-navbar-header > div > div:first-child .bms-search-box { display: none; }
 }
 
 /* Subnav layout */
@@ -306,6 +434,59 @@
   align-items: center;
   overflow-x: auto;
   box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .bms-subnav > div {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    padding-right: 0;
+    margin-right: 0;
+  }
+
+  .bms-subnav > div > div:first-child {
+    width: 100%;
+  }
+
+  .bms-subnav-link {
+    font-size: 0.8rem;
+  }
+
+  .bms-subnav-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}
+
+.bms-subnav-toggle {
+  display: none;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(209,213,219,0.7);
+  background: #111827;
+  color: #f8fafc;
+  padding: 0.85rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.bms-subnav-toggle-icon {
+  font-size: 1rem;
+}
+
+.bms-subnav-links {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .bms-subnav-main { flex-direction: column; gap: 0.75rem; }
+  .bms-subnav-extra { display: none; }
 }
 
 .bms-subnav > div > div:first-child {

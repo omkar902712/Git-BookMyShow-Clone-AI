@@ -6,8 +6,8 @@ import App from "./App.jsx";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 
-// Google OAuth Client ID
-const GOOGLE_CLIENT_ID =
+// Google OAuth Client ID - read from env for flexibility
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID ||
   "357002852843-0p0l6enign7ivkulgvavhrgimj0iqlkt.apps.googleusercontent.com";
 
 // PayPal Sandbox Client ID

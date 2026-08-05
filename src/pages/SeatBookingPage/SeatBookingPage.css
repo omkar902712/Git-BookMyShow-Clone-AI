@@ -248,3 +248,23 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Mobile and landscape responsiveness for seat layout */
+@media (max-width: 900px) {
+  .bms-seat-canvas { padding: 18px 12px 100px 12px; }
+  .bms-tier-section { max-width: 100%; }
+  .bms-seat { width: 22px; height: 20px; font-size: 9px; }
+  .bms-row-label { width: 18px; font-size: 11px; }
+
+  .bms-zoom-widget { right: 16px; bottom: 100px; }
+
+  .bms-pay-footer { flex-direction: column; gap: 8px; padding: 12px; }
+  .bms-pay-info { width: 100%; justify-content: space-between; }
+  .bms-pay-btn { width: 100%; padding: 14px; }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .bms-seat { width: 20px; height: 18px; }
+  .bms-poster-image { max-height: 260px; }
+  .bms-seat-canvas { padding-bottom: 80px; }
+}

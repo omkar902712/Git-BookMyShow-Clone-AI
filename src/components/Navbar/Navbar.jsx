@@ -65,20 +65,19 @@ function Navbar() {
   return (
     <header className="w-full bms-navbar-header text-white">
       {/* Top Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div className="bms-navbar-inner">
         
         {/* Left: Brand Logo & Search */}
-        <div className="flex items-center gap-6 flex-1">
-          <div className="flex items-center cursor-pointer select-none">
-            <span className="text-2xl bms-brand-text text-white">
-              <Link to="/" onClick={() => setSelectedCity(null)}>
-                <h3>Book My Show - Clone</h3>
-              </Link>
-            </span>
+        <div className="bms-navbar-left">
+          <div className="bms-brand-wrapper">
+            <Link to="/" className="bms-brand-link" onClick={() => setSelectedCity(null)}>
+              <h3 className="bms-brand-text">Book My Show - Clone</h3>
+            </Link>
           </div>
 
           {/* Search Box */}
-          <div className="hidden md:flex items-center bms-search-box px-3 py-1.5 w-full max-w-md">
+          <div className="bms-search-box-wrapper">
+            <div className="bms-search-box">
             <svg
               className="w-4 h-4 text-gray-400 mr-2 flex-shrink-0"
               fill="none"
@@ -101,9 +100,10 @@ function Navbar() {
             />
           </div>
         </div>
+      </div>
 
         {/* Right: Location & Google Auth / Profile */}
-        <div className="flex items-center gap-4 flex-shrink-0">
+        <div className="bms-navbar-actions flex items-center gap-4 flex-shrink-0">
           <div className="relative flex items-center">
             <button
               type="button"
@@ -124,48 +124,28 @@ function Navbar() {
               onError={() => console.log('Login Failed')}
             />
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="bms-user-profile-row">
               {user.picture ? (
                 <img
                   src={user.picture}
                   alt="User Profile"
                   referrerPolicy="no-referrer"
-                  style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '9999px',
-                    border: '1px solid #ffffff',
-                    objectFit: 'cover',
-                  }}
+                  className="bms-user-avatar"
                 />
               ) : (
-                <div
-                  style={{
-                    width: '28px',
-                    height: '28px',
-                    borderRadius: '9999px',
-                    backgroundColor: '#dc2626',
-                    color: '#ffffff',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontWeight: 700,
-                    fontSize: '0.75rem',
-                    lineHeight: 1,
-                  }}
-                >
+                <div className="bms-user-avatar-placeholder">
                   {user.name?.charAt(0)}
                 </div>
               )}
 
-              <span style={{ color: '#ffffff', fontSize: '0.75rem', fontWeight: 500, whiteSpace: 'nowrap' }}>
+              <span className="bms-user-name">
                 {user.name}
               </span>
 
               <button
                 type="button"
                 onClick={handleLogout}
-                className="btn btn-primary bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1.5 rounded transition ml-1"
+                className="bms-logout-btn"
               >
                 Log Out
               </button>
@@ -217,21 +197,36 @@ function Navbar() {
 
       {/* Sub-Navigation Strip */}
       <div className="bms-subnav text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex justify-between items-center overflow-x-auto">
-          <div className="flex items-center space-x-6 font-medium">
-            <a href="#movies" className="bms-subnav-link">Movies</a>
-            <a href="#stream" className="bms-subnav-link">Stream</a>
-            <a href="#events" className="bms-subnav-link">Events</a>
-            <a href="#plays" className="bms-subnav-link">Plays</a>
-            <a href="#sports" className="bms-subnav-link">Sports</a>
-            <a href="#activities" className="bms-subnav-link">Activities</a>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-col gap-2">
+          {/* Mobile Browse Categories button intentionally hidden for cleaner mobile layout */}
+          {/*
+          <button
+            type="button"
+            className="bms-subnav-toggle show-sm"
+            onClick={() => setSubnavOpen((prev) => !prev)}
+            aria-expanded={subnavOpen}
+          >
+            <span>{subnavOpen ? 'Close menu' : 'Browse categories'}</span>
+            <span className="bms-subnav-toggle-icon">{subnavOpen ? '✕' : '☰'}</span>
+          </button>
+          */}
 
-          <div className="hidden lg:flex items-center space-x-5 text-gray-400">
-            <a href="#listyourshow" className="bms-subnav-link">ListYourShow</a>
-            <a href="#corporates" className="bms-subnav-link">Corporates</a>
-            <a href="#offers" className="bms-subnav-link">Offers</a>
-            <a href="#giftcards" className="bms-subnav-link">Gift Cards</a>
+          <div className="bms-subnav-links">
+            <div className="bms-subnav-main flex items-center space-x-6 font-medium">
+              <a href="#movies" className="bms-subnav-link">Movies</a>
+              <a href="#stream" className="bms-subnav-link">Stream</a>
+              <a href="#events" className="bms-subnav-link">Events</a>
+              <a href="#plays" className="bms-subnav-link">Plays</a>
+              <a href="#sports" className="bms-subnav-link">Sports</a>
+              <a href="#activities" className="bms-subnav-link">Activities</a>
+            </div>
+
+            <div className="bms-subnav-extra hidden lg:flex items-center space-x-5 text-gray-400">
+              <a href="#listyourshow" className="bms-subnav-link">ListYourShow</a>
+              <a href="#corporates" className="bms-subnav-link">Corporates</a>
+              <a href="#offers" className="bms-subnav-link">Offers</a>
+              <a href="#giftcards" className="bms-subnav-link">Gift Cards</a>
+            </div>
           </div>
         </div>
       </div>
